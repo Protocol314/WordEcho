@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "WordEcho",
+  "version": "1.0.0",
+  "description": "선택한 텍스트와 동일한 모든 텍스트를 강조 표시합니다. IDE처럼 동작합니다.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["highlight.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
