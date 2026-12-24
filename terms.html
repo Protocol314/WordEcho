@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WordEcho | Terms & Privacy</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #fff;
+    color: #000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 24px 48px;
+  }
+  h1 {
+    font-size: 42px;
+    font-weight: 600;
+    margin-bottom: 32px;
+    letter-spacing: -0.5px;
+  }
+  .container {
+    display: flex;
+    gap: 40px;
+    max-width: 960px;
+    width: 100%;
+    align-items: stretch;
+    justify-content: center;
+  }
+  .box {
+    flex: 1;
+    border: 2px solid #000;
+    padding: 28px 24px;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+  }
+  .box h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+    color: #0000ff;
+    font-weight: 600;
+  }
+  .box p, .box li {
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+  .box ul {
+    padding-left: 18px;
+    margin-bottom: 8px;
+  }
+  .github {
+    margin-top: 28px;
+    border: 2px solid #000;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #000;
+    transition: background 0.15s;
+  }
+  .github:hover {
+    background: #ffb74d;
+  }
+  .github svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+  }
+  footer {
+    position: fixed;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 13px;
+    color: #000;
+  }
+  ::highlight(word-echo) {
+    background-color: #ffb74d;
+    color: #1a1a1a;
+  }
+  @media (max-width: 800px) {
+    .container { flex-direction: column; gap: 20px; }
+    .box { min-height: auto; }
+    h1 { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+  <h1>WordEcho</h1>
+  <div class="container">
+    <div class="box">
+      <h2>Terms of Service</h2>
+      <p>By installing or using WordEcho, you agree to these terms.</p>
+      <ul>
+        <li>WordEcho is provided “as is” without any warranty.</li>
+        <li>Use the extension at your own risk.</li>
+        <li>We are not liable for any damages arising from its use.</li>
+        <li>You may not reverse-engineer or redistribute the extension in a way that violates applicable laws.</li>
+      </ul>
+      <p>These terms may be updated. Continued use constitutes acceptance of any changes.</p>
+    </div>
+    <div class="box">
+      <h2>Privacy Policy</h2>
+      <p>WordEcho does not collect, store, or transmit any personal data.</p>
+      <ul>
+        <li>All processing happens locally in your browser.</li>
+        <li>No analytics, tracking, cookies, or remote servers are used.</li>
+        <li>Selected text is never sent anywhere.</li>
+        <li>The extension only highlights matching text on the current page.</li>
+      </ul>
+      <p>No personal information is required or collected to use WordEcho.</p>
+    </div>
+  </div>
+  <a class="github" href="https://github.com/Protocol314/WordEcho" target="_blank" rel="noopener" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </a>
+  <footer>© 2026 JTechWorks. All rights reserved.</footer>
+  <script>
+  (function () {
+    const NAME = 'word-echo';
+    function clear() { CSS.highlights.delete(NAME); }
+    function highlight(text) {
+      clear();
+      if (!text || text.length > 500) return;
+      const ranges = [];
+      const lower = text.toLowerCase();
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const p = node.parentElement;
+          if (!p || ['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(p.tagName)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      let node;
+      while ((node = walker.nextNode())) {
+        const content = node.textContent;
+        const lowerContent = content.toLowerCase();
+        let idx = 0;
+        while ((idx = lowerContent.indexOf(lower, idx)) !== -1) {
+          const range = new Range();
+          range.setStart(node, idx);
+          range.setEnd(node, idx + text.length);
+          ranges.push(range);
+          idx += lower.length;
+        }
+      }
+      if (ranges.length) CSS.highlights.set(NAME, new Highlight(...ranges));
+    }
+    let timer;
+    document.addEventListener('selectionchange', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const sel = getSelection();
+        highlight(sel ? sel.toString() : '');
+      }, 80);
+    });
+  })();
+  </script>
+</body>
+</html>
